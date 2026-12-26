@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import IdeaStatusBadge from "./IdeaStatusBadge";
 import DashboardCard from "./DashboardCard";
 import StatusChart from "./StatusChart";
+import { getCurrentUserOrRedirect } from "@/lib/current-user";
+
 
 const PLATFORM_OPTIONS = ["YOUTUBE", "INSTAGRAM", "TIKTOK", "BLOG"] as const;
 const STATUS_OPTIONS = [
@@ -59,8 +61,11 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
       ? resolvedSearchParams.status
       : "";
 
+  const currentUser = await getCurrentUserOrRedirect();
+
   const ideas = await prisma.contentIdea.findMany({
     where: {
+      userId: currentUser.id,
       ...(q
         ? {
             title: {
@@ -96,21 +101,6 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
 
   return (
     <main className="max-w-5xl mx-auto p-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Content Ideas</h1>
-          <p className="text-sm text-gray-500 mt-2">
-            Manage and track your content pipeline.
-          </p>
-        </div>
-
-        <Link
-          href="/ideas/new"
-          className="rounded-lg bg-black text-white px-4 py-2"
-        >
-          New Idea
-        </Link>
-      </div>
       {successMessage ? (
         <div className="mt-6 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
           {successMessage}

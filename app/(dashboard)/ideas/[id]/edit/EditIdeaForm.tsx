@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { updateIdea, deleteIdea, type UpdateIdeaState } from "./actions";
-import ContentIdeaForm from "@/app/ideas/ContentIdeaForm";
+import ContentIdeaForm from "@/app/(dashboard)/ideas/ContentIdeaForm";
 
 type EditIdeaFormProps = {
   idea: {

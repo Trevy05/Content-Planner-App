@@ -3,6 +3,14 @@
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { contentIdeaSchema } from "@/lib/validation";
+import { signOut } from "@/auth";
+import { getCurrentUserOrRedirect } from "@/lib/current-user";
+
+export async function logout() {
+  await signOut({
+    redirectTo: "/signin",
+  });
+}
 
 export type CreateIdeaState = {
   errors?: {
@@ -59,6 +67,8 @@ export async function createIdea(
 
   const data = result.data;
 
+const currentUser = await getCurrentUserOrRedirect();
+
   try {
     await prisma.contentIdea.create({
       data: {
@@ -67,6 +77,7 @@ export async function createIdea(
         status: data.status,
         scheduledDate: data.scheduledDate ? new Date(data.scheduledDate) : null,
         notes: data.notes ?? null,
+        userId: currentUser.id,
       },
     });
   } catch {

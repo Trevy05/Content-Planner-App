@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import EditIdeaForm from "./EditIdeaForm";
+import { getCurrentUserOrRedirect } from "@/lib/current-user";
 
 type EditIdeaPageProps = {
   params: Promise<{
@@ -10,15 +11,19 @@ type EditIdeaPageProps = {
 
 export default async function EditIdeaPage({ params }: EditIdeaPageProps) {
   const { id } = await params;
+
   const ideaId = parseInt(id, 10);
+
+  const currentUser = await getCurrentUserOrRedirect();
 
   if (Number.isNaN(ideaId)) {
     notFound();
   }
 
-  const idea = await prisma.contentIdea.findUnique({
+  const idea = await prisma.contentIdea.findFirst({
     where: {
       id: ideaId,
+      userId: currentUser.id,
     },
   });
 

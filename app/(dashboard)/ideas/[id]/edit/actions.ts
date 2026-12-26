@@ -4,6 +4,8 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { contentIdeaSchema } from "@/lib/validation";
+import { auth } from "@/auth";
+import { getCurrentUserOrRedirect } from "@/lib/current-user";
 
 export type UpdateIdeaState = {
   errors?: {
@@ -58,7 +60,32 @@ export async function updateIdea(
       },
     };
   }
+
   const data = result.data;
+
+ const currentUser = await getCurrentUserOrRedirect();
+
+  const existingIdea = await prisma.contentIdea.findFirst({
+    where: {
+      id,
+      userId: currentUser.id,
+    },
+  });
+
+  if (!existingIdea) {
+    return {
+      errors: {
+        _form: ["Idea not found or you do not have access to it."],
+      },
+      values: {
+        title: data.title,
+        platform: data.platform,
+        status: data.status,
+        scheduledDate: data.scheduledDate ?? "",
+        notes: data.notes ?? "",
+      },
+    };
+  }
 
   try {
     await prisma.contentIdea.update({
@@ -92,6 +119,31 @@ export async function updateIdea(
 }
 
 export async function deleteIdea(id: number) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    redirect("/signin");
+  }
+
+  const currentUser = await prisma.user.findUnique({
+    where: { email: session.user.email },
+  });
+
+  if (!currentUser) {
+    redirect("/signin");
+  }
+
+  const existingIdea = await prisma.contentIdea.findFirst({
+    where: {
+      id,
+      userId: currentUser.id,
+    },
+  });
+
+  if (!existingIdea) {
+    throw new Error("Idea not found or access denied");
+  }
+
   try {
     await prisma.contentIdea.delete({
       where: { id },

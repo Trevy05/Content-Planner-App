@@ -42,6 +42,8 @@ export type ContentIdeaMinAggregateOutputType = {
   scheduledDate: Date | null
   notes: string | null
   createdAt: Date | null
+  updatedAt: Date | null
+  userId: string | null
 }
 
 export type ContentIdeaMaxAggregateOutputType = {
@@ -52,6 +54,8 @@ export type ContentIdeaMaxAggregateOutputType = {
   scheduledDate: Date | null
   notes: string | null
   createdAt: Date | null
+  updatedAt: Date | null
+  userId: string | null
 }
 
 export type ContentIdeaCountAggregateOutputType = {
@@ -62,6 +66,8 @@ export type ContentIdeaCountAggregateOutputType = {
   scheduledDate: number
   notes: number
   createdAt: number
+  updatedAt: number
+  userId: number
   _all: number
 }
 
@@ -82,6 +88,8 @@ export type ContentIdeaMinAggregateInputType = {
   scheduledDate?: true
   notes?: true
   createdAt?: true
+  updatedAt?: true
+  userId?: true
 }
 
 export type ContentIdeaMaxAggregateInputType = {
@@ -92,6 +100,8 @@ export type ContentIdeaMaxAggregateInputType = {
   scheduledDate?: true
   notes?: true
   createdAt?: true
+  updatedAt?: true
+  userId?: true
 }
 
 export type ContentIdeaCountAggregateInputType = {
@@ -102,6 +112,8 @@ export type ContentIdeaCountAggregateInputType = {
   scheduledDate?: true
   notes?: true
   createdAt?: true
+  updatedAt?: true
+  userId?: true
   _all?: true
 }
 
@@ -199,6 +211,8 @@ export type ContentIdeaGroupByOutputType = {
   scheduledDate: Date | null
   notes: string | null
   createdAt: Date
+  updatedAt: Date
+  userId: string | null
   _count: ContentIdeaCountAggregateOutputType | null
   _avg: ContentIdeaAvgAggregateOutputType | null
   _sum: ContentIdeaSumAggregateOutputType | null
@@ -232,6 +246,9 @@ export type ContentIdeaWhereInput = {
   scheduledDate?: Prisma.DateTimeNullableFilter<"ContentIdea"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"ContentIdea"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ContentIdea"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ContentIdea"> | Date | string
+  userId?: Prisma.StringNullableFilter<"ContentIdea"> | string | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type ContentIdeaOrderByWithRelationInput = {
@@ -242,6 +259,9 @@ export type ContentIdeaOrderByWithRelationInput = {
   scheduledDate?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type ContentIdeaWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +275,9 @@ export type ContentIdeaWhereUniqueInput = Prisma.AtLeast<{
   scheduledDate?: Prisma.DateTimeNullableFilter<"ContentIdea"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"ContentIdea"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ContentIdea"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ContentIdea"> | Date | string
+  userId?: Prisma.StringNullableFilter<"ContentIdea"> | string | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type ContentIdeaOrderByWithAggregationInput = {
@@ -265,6 +288,8 @@ export type ContentIdeaOrderByWithAggregationInput = {
   scheduledDate?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ContentIdeaCountOrderByAggregateInput
   _avg?: Prisma.ContentIdeaAvgOrderByAggregateInput
   _max?: Prisma.ContentIdeaMaxOrderByAggregateInput
@@ -283,6 +308,8 @@ export type ContentIdeaScalarWhereWithAggregatesInput = {
   scheduledDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ContentIdea"> | Date | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"ContentIdea"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ContentIdea"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ContentIdea"> | Date | string
+  userId?: Prisma.StringNullableWithAggregatesFilter<"ContentIdea"> | string | null
 }
 
 export type ContentIdeaCreateInput = {
@@ -292,6 +319,8 @@ export type ContentIdeaCreateInput = {
   scheduledDate?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutContentIdeasInput
 }
 
 export type ContentIdeaUncheckedCreateInput = {
@@ -302,6 +331,8 @@ export type ContentIdeaUncheckedCreateInput = {
   scheduledDate?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  userId?: string | null
 }
 
 export type ContentIdeaUpdateInput = {
@@ -311,6 +342,8 @@ export type ContentIdeaUpdateInput = {
   scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutContentIdeasNestedInput
 }
 
 export type ContentIdeaUncheckedUpdateInput = {
@@ -321,6 +354,8 @@ export type ContentIdeaUncheckedUpdateInput = {
   scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ContentIdeaCreateManyInput = {
@@ -331,6 +366,8 @@ export type ContentIdeaCreateManyInput = {
   scheduledDate?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  userId?: string | null
 }
 
 export type ContentIdeaUpdateManyMutationInput = {
@@ -340,6 +377,7 @@ export type ContentIdeaUpdateManyMutationInput = {
   scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContentIdeaUncheckedUpdateManyInput = {
@@ -350,6 +388,18 @@ export type ContentIdeaUncheckedUpdateManyInput = {
   scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ContentIdeaListRelationFilter = {
+  every?: Prisma.ContentIdeaWhereInput
+  some?: Prisma.ContentIdeaWhereInput
+  none?: Prisma.ContentIdeaWhereInput
+}
+
+export type ContentIdeaOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type ContentIdeaCountOrderByAggregateInput = {
@@ -360,6 +410,8 @@ export type ContentIdeaCountOrderByAggregateInput = {
   scheduledDate?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type ContentIdeaAvgOrderByAggregateInput = {
@@ -374,6 +426,8 @@ export type ContentIdeaMaxOrderByAggregateInput = {
   scheduledDate?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type ContentIdeaMinOrderByAggregateInput = {
@@ -384,26 +438,54 @@ export type ContentIdeaMinOrderByAggregateInput = {
   scheduledDate?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type ContentIdeaSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
+export type ContentIdeaCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.ContentIdeaCreateWithoutUserInput, Prisma.ContentIdeaUncheckedCreateWithoutUserInput> | Prisma.ContentIdeaCreateWithoutUserInput[] | Prisma.ContentIdeaUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ContentIdeaCreateOrConnectWithoutUserInput | Prisma.ContentIdeaCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.ContentIdeaCreateManyUserInputEnvelope
+  connect?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
+export type ContentIdeaUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.ContentIdeaCreateWithoutUserInput, Prisma.ContentIdeaUncheckedCreateWithoutUserInput> | Prisma.ContentIdeaCreateWithoutUserInput[] | Prisma.ContentIdeaUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ContentIdeaCreateOrConnectWithoutUserInput | Prisma.ContentIdeaCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.ContentIdeaCreateManyUserInputEnvelope
+  connect?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type ContentIdeaUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ContentIdeaCreateWithoutUserInput, Prisma.ContentIdeaUncheckedCreateWithoutUserInput> | Prisma.ContentIdeaCreateWithoutUserInput[] | Prisma.ContentIdeaUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ContentIdeaCreateOrConnectWithoutUserInput | Prisma.ContentIdeaCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.ContentIdeaUpsertWithWhereUniqueWithoutUserInput | Prisma.ContentIdeaUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.ContentIdeaCreateManyUserInputEnvelope
+  set?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  disconnect?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  delete?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  connect?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  update?: Prisma.ContentIdeaUpdateWithWhereUniqueWithoutUserInput | Prisma.ContentIdeaUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.ContentIdeaUpdateManyWithWhereWithoutUserInput | Prisma.ContentIdeaUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.ContentIdeaScalarWhereInput | Prisma.ContentIdeaScalarWhereInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type ContentIdeaUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ContentIdeaCreateWithoutUserInput, Prisma.ContentIdeaUncheckedCreateWithoutUserInput> | Prisma.ContentIdeaCreateWithoutUserInput[] | Prisma.ContentIdeaUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ContentIdeaCreateOrConnectWithoutUserInput | Prisma.ContentIdeaCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.ContentIdeaUpsertWithWhereUniqueWithoutUserInput | Prisma.ContentIdeaUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.ContentIdeaCreateManyUserInputEnvelope
+  set?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  disconnect?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  delete?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  connect?: Prisma.ContentIdeaWhereUniqueInput | Prisma.ContentIdeaWhereUniqueInput[]
+  update?: Prisma.ContentIdeaUpdateWithWhereUniqueWithoutUserInput | Prisma.ContentIdeaUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.ContentIdeaUpdateManyWithWhereWithoutUserInput | Prisma.ContentIdeaUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.ContentIdeaScalarWhereInput | Prisma.ContentIdeaScalarWhereInput[]
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -412,6 +494,111 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type ContentIdeaCreateWithoutUserInput = {
+  title: string
+  platform: string
+  status?: string
+  scheduledDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ContentIdeaUncheckedCreateWithoutUserInput = {
+  id?: number
+  title: string
+  platform: string
+  status?: string
+  scheduledDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ContentIdeaCreateOrConnectWithoutUserInput = {
+  where: Prisma.ContentIdeaWhereUniqueInput
+  create: Prisma.XOR<Prisma.ContentIdeaCreateWithoutUserInput, Prisma.ContentIdeaUncheckedCreateWithoutUserInput>
+}
+
+export type ContentIdeaCreateManyUserInputEnvelope = {
+  data: Prisma.ContentIdeaCreateManyUserInput | Prisma.ContentIdeaCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type ContentIdeaUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.ContentIdeaWhereUniqueInput
+  update: Prisma.XOR<Prisma.ContentIdeaUpdateWithoutUserInput, Prisma.ContentIdeaUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.ContentIdeaCreateWithoutUserInput, Prisma.ContentIdeaUncheckedCreateWithoutUserInput>
+}
+
+export type ContentIdeaUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.ContentIdeaWhereUniqueInput
+  data: Prisma.XOR<Prisma.ContentIdeaUpdateWithoutUserInput, Prisma.ContentIdeaUncheckedUpdateWithoutUserInput>
+}
+
+export type ContentIdeaUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.ContentIdeaScalarWhereInput
+  data: Prisma.XOR<Prisma.ContentIdeaUpdateManyMutationInput, Prisma.ContentIdeaUncheckedUpdateManyWithoutUserInput>
+}
+
+export type ContentIdeaScalarWhereInput = {
+  AND?: Prisma.ContentIdeaScalarWhereInput | Prisma.ContentIdeaScalarWhereInput[]
+  OR?: Prisma.ContentIdeaScalarWhereInput[]
+  NOT?: Prisma.ContentIdeaScalarWhereInput | Prisma.ContentIdeaScalarWhereInput[]
+  id?: Prisma.IntFilter<"ContentIdea"> | number
+  title?: Prisma.StringFilter<"ContentIdea"> | string
+  platform?: Prisma.StringFilter<"ContentIdea"> | string
+  status?: Prisma.StringFilter<"ContentIdea"> | string
+  scheduledDate?: Prisma.DateTimeNullableFilter<"ContentIdea"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"ContentIdea"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"ContentIdea"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ContentIdea"> | Date | string
+  userId?: Prisma.StringNullableFilter<"ContentIdea"> | string | null
+}
+
+export type ContentIdeaCreateManyUserInput = {
+  id?: number
+  title: string
+  platform: string
+  status?: string
+  scheduledDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ContentIdeaUpdateWithoutUserInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ContentIdeaUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ContentIdeaUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -424,6 +611,9 @@ export type ContentIdeaSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   scheduledDate?: boolean
   notes?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.ContentIdea$userArgs<ExtArgs>
 }, ExtArgs["result"]["contentIdea"]>
 
 export type ContentIdeaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -434,6 +624,9 @@ export type ContentIdeaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   scheduledDate?: boolean
   notes?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.ContentIdea$userArgs<ExtArgs>
 }, ExtArgs["result"]["contentIdea"]>
 
 export type ContentIdeaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -444,6 +637,9 @@ export type ContentIdeaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   scheduledDate?: boolean
   notes?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.ContentIdea$userArgs<ExtArgs>
 }, ExtArgs["result"]["contentIdea"]>
 
 export type ContentIdeaSelectScalar = {
@@ -454,13 +650,26 @@ export type ContentIdeaSelectScalar = {
   scheduledDate?: boolean
   notes?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  userId?: boolean
 }
 
-export type ContentIdeaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "platform" | "status" | "scheduledDate" | "notes" | "createdAt", ExtArgs["result"]["contentIdea"]>
+export type ContentIdeaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "platform" | "status" | "scheduledDate" | "notes" | "createdAt" | "updatedAt" | "userId", ExtArgs["result"]["contentIdea"]>
+export type ContentIdeaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.ContentIdea$userArgs<ExtArgs>
+}
+export type ContentIdeaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.ContentIdea$userArgs<ExtArgs>
+}
+export type ContentIdeaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.ContentIdea$userArgs<ExtArgs>
+}
 
 export type $ContentIdeaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ContentIdea"
-  objects: {}
+  objects: {
+    user: Prisma.$UserPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     title: string
@@ -469,6 +678,8 @@ export type $ContentIdeaPayload<ExtArgs extends runtime.Types.Extensions.Interna
     scheduledDate: Date | null
     notes: string | null
     createdAt: Date
+    updatedAt: Date
+    userId: string | null
   }, ExtArgs["result"]["contentIdea"]>
   composites: {}
 }
@@ -863,6 +1074,7 @@ readonly fields: ContentIdeaFieldRefs;
  */
 export interface Prisma__ContentIdeaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.ContentIdea$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContentIdea$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -899,6 +1111,8 @@ export interface ContentIdeaFieldRefs {
   readonly scheduledDate: Prisma.FieldRef<"ContentIdea", 'DateTime'>
   readonly notes: Prisma.FieldRef<"ContentIdea", 'String'>
   readonly createdAt: Prisma.FieldRef<"ContentIdea", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"ContentIdea", 'DateTime'>
+  readonly userId: Prisma.FieldRef<"ContentIdea", 'String'>
 }
     
 
@@ -915,6 +1129,10 @@ export type ContentIdeaFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the ContentIdea
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
   /**
    * Filter, which ContentIdea to fetch.
    */
@@ -934,6 +1152,10 @@ export type ContentIdeaFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
+  /**
    * Filter, which ContentIdea to fetch.
    */
   where: Prisma.ContentIdeaWhereUniqueInput
@@ -951,6 +1173,10 @@ export type ContentIdeaFindFirstArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the ContentIdea
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
   /**
    * Filter, which ContentIdea to fetch.
    */
@@ -1000,6 +1226,10 @@ export type ContentIdeaFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
+  /**
    * Filter, which ContentIdea to fetch.
    */
   where?: Prisma.ContentIdeaWhereInput
@@ -1047,6 +1277,10 @@ export type ContentIdeaFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the ContentIdea
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
   /**
    * Filter, which ContentIdeas to fetch.
    */
@@ -1096,6 +1330,10 @@ export type ContentIdeaCreateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
+  /**
    * The data needed to create a ContentIdea.
    */
   data: Prisma.XOR<Prisma.ContentIdeaCreateInput, Prisma.ContentIdeaUncheckedCreateInput>
@@ -1129,6 +1367,10 @@ export type ContentIdeaCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    */
   data: Prisma.ContentIdeaCreateManyInput | Prisma.ContentIdeaCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1143,6 +1385,10 @@ export type ContentIdeaUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the ContentIdea
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
   /**
    * The data needed to update a ContentIdea.
    */
@@ -1195,6 +1441,10 @@ export type ContentIdeaUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many ContentIdeas to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1209,6 +1459,10 @@ export type ContentIdeaUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the ContentIdea
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
   /**
    * The filter to search for the ContentIdea to update in case it exists.
    */
@@ -1236,6 +1490,10 @@ export type ContentIdeaDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
+  /**
    * Filter which ContentIdea to delete.
    */
   where: Prisma.ContentIdeaWhereUniqueInput
@@ -1256,6 +1514,25 @@ export type ContentIdeaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * ContentIdea.user
+ */
+export type ContentIdea$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
  * ContentIdea without action
  */
 export type ContentIdeaDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1267,4 +1544,8 @@ export type ContentIdeaDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the ContentIdea
    */
   omit?: Prisma.ContentIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentIdeaInclude<ExtArgs> | null
 }
