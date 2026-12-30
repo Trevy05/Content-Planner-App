@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import IdeaStatusBadge from "./IdeaStatusBadge";
 import DashboardCard from "./DashboardCard";
 import StatusChart from "./StatusChart";
 import { getCurrentUserOrRedirect } from "@/lib/current-user";
-
 
 const PLATFORM_OPTIONS = ["YOUTUBE", "INSTAGRAM", "TIKTOK", "BLOG"] as const;
 const STATUS_OPTIONS = [
@@ -18,6 +18,7 @@ const STATUS_OPTIONS = [
 type IdeasPageProps = {
   searchParams?: Promise<{
     q?: string;
+    page?: string;
     platform?: string;
     status?: string;
     success?: string;
@@ -26,6 +27,12 @@ type IdeasPageProps = {
 
 export default async function IdeasPage({ searchParams }: IdeasPageProps) {
   const resolvedSearchParams = searchParams ? await searchParams : {};
+
+   const pageSize = 10;
+
+  const page = Number(resolvedSearchParams.page ?? "1");
+
+  const pageNumber = Number.isInteger(page) && page > 0 ? page : 1;
 
   const success =
     typeof resolvedSearchParams.success === "string"
@@ -63,33 +70,80 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
 
   const currentUser = await getCurrentUserOrRedirect();
 
+  const prismaWhere: Prisma.ContentIdeaWhereInput = {
+    userId: currentUser.id,
+    ...(q
+      ? {
+          title: {
+            contains: q,
+            mode: "insensitive",
+          },
+        }
+      : {}),
+    ...(platform ? { platform } : {}),
+    ...(status ? { status } : {}),
+  };
+
+  const totalMatchingIdeas = await prisma.contentIdea.count({
+    where: prismaWhere,
+  });
+
+  const totalPages = Math.max(1, Math.ceil(totalMatchingIdeas / pageSize));
+
+  const currentPage = Math.min(pageNumber, totalPages);
+
+  const skip = (currentPage - 1) * pageSize;
+
   const ideas = await prisma.contentIdea.findMany({
-    where: {
-      userId: currentUser.id,
-      ...(q
-        ? {
-            title: {
-              contains: q,
-              mode: "insensitive",
-            },
-          }
-        : {}),
-      ...(platform ? { platform } : {}),
-      ...(status ? { status } : {}),
-    },
+    skip: skip,
+    take: pageSize,
+    where: prismaWhere,
     orderBy: {
       createdAt: "desc",
     },
   });
 
-  const totalIdeas = ideas.length;
-  const ideaCount = ideas.filter((idea) => idea.status === "IDEA").length;
-  const filmingCount = ideas.filter((idea) => idea.status === "FILMING").length;
-  const postedCount = ideas.filter((idea) => idea.status === "POSTED").length;
-  const scriptingCount = ideas.filter(
-    (idea) => idea.status === "SCRIPTING",
-  ).length;
-  const editingCount = ideas.filter((idea) => idea.status === "EDITING").length;
+  function buildPageUrl(targetPage: number) {
+    const params = new URLSearchParams();
+
+    if (q) {
+      params.set("q", q);
+    }
+
+    if (platform) {
+      params.set("platform", platform);
+    }
+
+    if (status) {
+      params.set("status", status);
+    }
+
+    params.set("page", targetPage.toString());
+
+    return `/ideas?${params.toString()}`;
+  }
+
+  const statusGroups = await prisma.contentIdea.groupBy({
+    by: ["status"],
+    where: { userId: currentUser.id },
+    _count: { _all: true },
+  });
+
+  const ideaCount =
+    statusGroups.find((stat) => stat.status === "IDEA")?._count._all ?? 0;
+  const filmingCount =
+    statusGroups.find((stat) => stat.status === "FILMING")?._count._all ?? 0;
+  const postedCount =
+    statusGroups.find((stat) => stat.status === "POSTED")?._count._all ?? 0;
+  const scriptingCount =
+    statusGroups.find((stat) => stat.status === "SCRIPTING")?._count._all ?? 0;
+  const editingCount =
+    statusGroups.find((stat) => stat.status === "EDITING")?._count._all ?? 0;
+
+  const totalIdeas = statusGroups.reduce(
+    (total, group) => total + group._count._all,
+    0,
+  );
 
   const statusChartData = [
     { name: "Idea", count: ideaCount },
@@ -185,7 +239,7 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
       <div className="mt-8 rounded-xl border overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-gray-50">
-            <tr className="text-left">
+            <tr className="text-left text-blue-900">
               <th className="px-4 py-3">Title</th>
               <th className="px-4 py-3">Platform</th>
               <th className="px-4 py-3">Status</th>
@@ -241,6 +295,36 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
             )}
           </tbody>
         </table>
+        <div className="flex justify-between items-center p-4 mt-6 border rounded-lg">
+          {currentPage > 1 ? (
+            <Link
+              className="px-4 py-2 border rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors hover:text-yellow-500"
+              href={buildPageUrl(currentPage - 1)}
+            >
+              Previous
+            </Link>
+          ) : (
+            <span className="px-4 py-2 border rounded-lg text-sm font-medium opacity-50">
+              Previous
+            </span>
+          )}
+
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          {currentPage < totalPages ? (
+            <Link
+              className="px-4 py-2 border rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors hover:text-yellow-500"
+              href={buildPageUrl(currentPage + 1)}
+            >
+              Next
+            </Link>
+          ) : (
+            <span className="px-4 py-2 border rounded-lg text-sm font-medium opacity-50">
+              Next
+            </span>
+          )}
+        </div>
       </div>
     </main>
   );

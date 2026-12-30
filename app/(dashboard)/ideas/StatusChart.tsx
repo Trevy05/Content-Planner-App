@@ -21,7 +21,7 @@ type StatusChartProps = {
 
 export default function StatusChart({ data }: StatusChartProps) {
   return (
-    <div className="rounded-xl border bg-white p-4 shadow-sm">
+    <div className="rounded-xl border bg-white p-4 shadow-sm text-blue-900">
       <h2 className="text-lg font-semibold">Status Breakdown</h2>
       <p className="mt-1 text-sm text-gray-500">
         Ideas grouped by current status.
