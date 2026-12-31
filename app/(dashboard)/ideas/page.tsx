@@ -28,7 +28,7 @@ type IdeasPageProps = {
 export default async function IdeasPage({ searchParams }: IdeasPageProps) {
   const resolvedSearchParams = searchParams ? await searchParams : {};
 
-   const pageSize = 10;
+  const pageSize = 10;
 
   const page = Number(resolvedSearchParams.page ?? "1");
 
@@ -153,6 +153,10 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
     { name: "Posted", count: postedCount },
   ];
 
+  const isCollectionEmpty = totalIdeas === 0;
+
+  const isSearchEmpty = totalMatchingIdeas === 0 && totalIdeas > 0;
+
   return (
     <main className="max-w-5xl mx-auto p-8">
       {successMessage ? (
@@ -248,16 +252,44 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
             </tr>
           </thead>
           <tbody>
-            {ideas.length === 0 ? (
+            {isCollectionEmpty || isSearchEmpty ? (
               <tr>
                 <td
                   colSpan={5}
                   className="px-4 py-10 text-center text-gray-500"
                 >
-                  <p className="text-lg font-medium">No ideas found</p>
-                  <p className="text-sm mt-1">
-                    Try adjusting your search or filters.
-                  </p>
+                  {isSearchEmpty ? (
+                    <div className="space-y-4">
+                      <div className="space-y-1">
+                        <p className="text-lg font-medium">No matching ideas</p>
+                        <p className="text-sm">
+                          Try adjusting your search or filters.
+                        </p>
+                      </div>
+                      <Link
+                        href="/ideas"
+                        className="inline-block px-4 py-2 rounded-lg border hover:bg-gray-100 transition-colors"
+                      >
+                        Clear Filters
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      <div className="space-y-1">
+                        <p className="text-lg font-medium">No ideas yet</p>
+                        <p className="text-sm">
+                          Create your first content idea to get started.
+                        </p>
+                      </div>
+
+                      <Link
+                        href="/ideas/new"
+                        className="inline-block px-4 py-2 rounded-lg border hover:bg-gray-100 transition-colors"
+                      >
+                        Create Idea
+                      </Link>
+                    </div>
+                  )}
                 </td>
               </tr>
             ) : (
